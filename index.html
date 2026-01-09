@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etech – Responsive Landing Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#A855F7',
+            secondary: '#EC4899'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors" role="document"> 
+
+<!-- Navbar -->
+<header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-primary">Etech.</h1>
+
+    <nav id="menu" class="hidden md:flex gap-6 text-sm">
+      <a href="#courses" class="hover:text-primary">Courses</a>
+      <a href="#benefits" class="hover:text-primary">Benefits</a>
+      <a href="#instructor" class="hover:text-primary">Instructor</a>
+      <a href="#testimonials" class="hover:text-primary">Testimonials</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button onclick="toggleDark()" aria-label="Toggle dark mode" class="text-xl focus:outline-none focus:ring">🌙</button>
+      <button class="md:hidden focus:outline-none focus:ring" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+      <button class="hidden md:block bg-primary text-white px-4 py-2 rounded-lg text-sm">Free Trial</button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="md:hidden overflow-hidden max-h-0 transition-all duration-300 bg-white dark:bg-gray-800 px-4 pb-4 space-y-2" bg-white dark:bg-gray-800 px-4 pb-4 space-y-2">
+    <a class="block" href="#courses">Courses</a>
+    <a class="block" href="#benefits">Benefits</a>
+    <a class="block" href="#instructor">Instructor</a>
+    <a class="block" href="#testimonials">Testimonials</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="bg-gradient-to-r from-purple-100 to-pink-100 dark:from-gray-800 dark:to-gray-700">
+  <div class="max-w-7xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-12 items-center">
+    <div class="space-y-6">
+      <h2 class="text-4xl md:text-5xl font-bold leading-tight">Develop your skills in a new and unique way</h2>
+      <p class="text-gray-600 dark:text-gray-300">Explore a transformative approach to skill development on our online learning platform.</p>
+      <div class="flex gap-4">
+        <button class="bg-primary text-white px-6 py-3 rounded-lg">Enroll Now</button>
+        <button class="border border-primary text-primary px-6 py-3 rounded-lg">Watch Demo</button>
+      </div>
+    </div>
+    <div class="relative">
+      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" class="rounded-[40px] shadow-xl" />
+      <span class="absolute top-6 left-6 bg-white dark:bg-gray-900 px-4 py-2 rounded-xl shadow text-sm"><span id="courseCount">0</span>+ Courses</span>
+      <span class="absolute bottom-6 right-6 bg-white dark:bg-gray-900 px-4 py-2 rounded-xl shadow text-sm"><span id="studentCount">0</span>k+ Students</span>
+    </div>
+  </div>
+</section>
+
+<!-- Search -->
+<section id="courses" class="py-14">
+  <div class="max-w-3xl mx-auto px-4 text-center">
+    <h3 class="text-2xl font-semibold mb-6">Search Courses</h3>
+    <input id="searchInput" oninput="filterCourses()" type="text" placeholder="Search over 50+ courses" class="w-full border rounded-xl px-4 py-3 dark:bg-gray-800" />
+  </div>
+</section>
+
+<!-- Course Cards -->
+<section class="pb-20">
+  <div id="courseList" class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-8">
+    <div class="course bg-white dark:bg-gray-800 p-6 rounded-2xl shadow" data-title="Web Design">
+      <img class="rounded-xl mb-4" src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f" />
+      <h4 class="font-semibold">Web Design & Development</h4>
+      <p class="text-primary font-bold mt-2">$560.00</p>
+    </div>
+    <div class="course bg-white dark:bg-gray-800 p-6 rounded-2xl shadow" data-title="Wireframing">
+      <img class="rounded-xl mb-4" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" />
+      <h4 class="font-semibold">Wireframing & Prototyping</h4>
+      <p class="text-primary font-bold mt-2">$160.00</p>
+    </div>
+    <div class="course bg-white dark:bg-gray-800 p-6 rounded-2xl shadow" data-title="Python">
+      <img class="rounded-xl mb-4" src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72" />
+      <h4 class="font-semibold">Python For Data Science</h4>
+      <p class="text-primary font-bold mt-2">$432.00</p>
+    </div>
+  </div>
+</section>
+
+<!-- Instructor -->
+<section id="instructor" class="py-20 bg-white dark:bg-gray-800">
+  <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+    <div class="space-y-4">
+      <h3 class="text-3xl font-bold">Become An Instructor</h3>
+      <p class="text-gray-600 dark:text-gray-300">Join our global instructor community and share your expertise.</p>
+      <button class="bg-primary text-white px-6 py-3 rounded-lg">Become an Instructor</button>
+    </div>
+    <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643" class="rounded-[40px]" />
+  </div>
+</section>
+
+<!-- Testimonials Slider -->
+<section id="testimonials" class="py-20 bg-gradient-to-r from-purple-100 to-pink-100 dark:from-gray-700 dark:to-gray-600">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h3 class="text-3xl font-bold mb-10">Student's Testimonials</h3>
+    <div id="testimonialBox" class="bg-white dark:bg-gray-800 p-10 rounded-2xl shadow transition-all">
+      <p id="testimonialText" class="italic"></p>
+      <h4 id="testimonialAuthor" class="mt-4 font-semibold"></h4>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-300 py-8 text-center">
+  © 2026 Etech. All rights reserved.
+</footer>
+
+<script>
+  // Mobile Menu
+  function toggleMenu(btn) {
+    const menu = document.getElementById('mobileMenu')
+    const isOpen = menu.style.maxHeight
+    btn.setAttribute('aria-expanded', !isOpen)
+    if (isOpen) {
+      menu.style.maxHeight = null
+    } else {
+      menu.style.maxHeight = menu.scrollHeight + 'px'
+    }
+  }
+
+  // Dark Mode with persistence
+  function toggleDark() {
+    document.documentElement.classList.toggle('dark')
+    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light')
+  }
+
+  // Load saved theme
+  if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.classList.add('dark')
+  }
+
+
+  // Course Filter
+  function filterCourses() {
+    const value = document.getElementById('searchInput').value.toLowerCase()
+    document.querySelectorAll('.course').forEach(c => {
+      c.style.display = c.dataset.title.toLowerCase().includes(value) ? 'block' : 'none'
+    })
+  }
+
+  // Animated Counters
+  function animateCounter(id, target, duration) {
+    let start = 0
+    const increment = target / (duration / 16)
+    const el = document.getElementById(id)
+    function update() {
+      start += increment
+      if (start < target) {
+        el.innerText = Math.floor(start)
+        requestAnimationFrame(update)
+      } else {
+        el.innerText = target
+      }
+    }
+    update()
+  }
+
+  // Counter animation on scroll into view
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter('courseCount', 50, 1200)
+        animateCounter('studentCount', 10, 1200)
+        observer.disconnect()
+      }
+    })
+  })
+  observer.observe(document.getElementById('courseCount'))
+
+  // Testimonials Slider with touch support
+  const testimonials = [
+    { text: 'This platform transformed my career.', author: 'Alex Rodriguez' },
+    { text: 'Excellent instructors and clear content.', author: 'Emily Chen' },
+    { text: 'Best online learning experience I’ve had.', author: 'James Johnson' }
+  ]
+  let index = 0
+  const box = document.getElementById('testimonialBox')
+
+  function renderTestimonial() {
+    document.getElementById('testimonialText').innerText = testimonials[index].text
+    document.getElementById('testimonialAuthor').innerText = testimonials[index].author
+  }
+
+  setInterval(() => {
+    index = (index + 1) % testimonials.length
+    renderTestimonial()
+  }, 4000)
+
+  let startX = 0
+  box.addEventListener('touchstart', e => startX = e.touches[0].clientX)
+  box.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].clientX - startX
+    if (diff > 50) index = (index - 1 + testimonials.length) % testimonials.length
+    if (diff < -50) index = (index + 1) % testimonials.length
+    renderTestimonial()
+  })
+
+  renderTestimonial(): 'Alex Rodriguez' },
+    { text: 'Excellent instructors and clear content.', author: 'Emily Chen' },
+    { text: 'Best online learning experience I’ve had.', author: 'James Johnson' }
+  ]
+  let index = 0
+  setInterval(() => {
+    index = (index + 1) % testimonials.length
+    document.getElementById('testimonialText').innerText = testimonials[index].text
+    document.getElementById('testimonialAuthor').innerText = testimonials[index].author
+  }, 3500)
+
+  // Init testimonial
+  document.getElementById('testimonialText').innerText = testimonials[0].text
+  document.getElementById('testimonialAuthor').innerText = testimonials[0].author
+</script>
+
+</body>
+</html>
